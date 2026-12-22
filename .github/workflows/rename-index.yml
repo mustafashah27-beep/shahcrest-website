@@ -1,0 +1,16 @@
+name: Rename uploaded HTML to index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file and commit
+        run: |
+          git config user.name "mustafashah27-beep"
+          git config user.email "mustafashah27@gmail.com"
+          git mv shahcrest-website.html index.html
+          git commit -m "Replace index.html with uploaded website HTML"
+          git push
